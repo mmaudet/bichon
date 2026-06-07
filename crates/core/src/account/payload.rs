@@ -178,6 +178,10 @@ pub struct AccountUpdateRequest {
     pub imap_quota_bytes: Option<u64>,
     pub imap_quota_window: Option<QuotaWindow>,
     pub auto_download_new_mailboxes: Option<bool>,
+    /// Mailboxes to keep on a permanent IMAP IDLE connection. Pass `[]`
+    /// (empty) to stop IDLE for this account, or `null`/omit to leave it
+    /// unchanged. See `Account.idle_mailboxes`.
+    pub idle_mailboxes: Option<Vec<String>>,
 }
 
 impl AccountUpdateRequest {
